@@ -1,0 +1,118 @@
+# Acceptance Criteria & Test Plan
+
+## AC-001 App ID Parsing
+Given 用户输入有效 App Store URL
+When 系统解析 URL
+Then 必须提取正确 App ID
+
+## AC-002 US Review Rule
+Given 用户输入 US 或 CN App Store URL
+When 系统抓取评论
+Then 评论区域必须始终为 `us`
+
+## AC-003 Cleaning
+Then:
+- 过滤空评论
+- 过滤过短评论
+- 删除重复评论
+- 保留 rating/date/content
+- 生成唯一 Review ID
+
+## AC-004 Dynamic Analysis
+每条评论必须至少包含：
+- sentiment
+- topics
+- praise
+- complaint
+- feature_request
+- evidence
+- is_uncertain
+
+## AC-005 Review ID
+格式：
+REV-0001
+
+且清洗后每条评论必须唯一。
+
+## AC-006 Requirement
+每个 Requirement：
+- REQ-001 格式
+- title
+- priority
+- occurrence_count
+- source_review_ids
+- is_hypothesis
+
+非假设需求必须能追溯到至少 1 条 Review。
+
+## AC-007 Test Case
+每个 Test Case：
+- TC-001 格式
+- title
+- type
+- precondition
+- steps
+- expected_result
+- source_review_ids
+
+功能型 Test Case 必须关联 Requirement ID。
+
+## AC-008 Traceability
+必须输出：
+Review → Requirement → Test Case
+
+## AC-009 Coverage
+必须输出：
+- Review → REQ Coverage
+- REQ → TC Coverage
+- Full Chain Coverage
+
+## AC-010 Orphan Check
+必须识别：
+- orphan_requirements
+- uncovered_requirements
+- orphan_test_cases
+
+## AC-011 UI
+必须展示：
+- 10阶段进度
+- Reviews
+- Requirements
+- Test Cases
+- Traceability Matrix
+- Coverage
+- PRD
+- Test Case document
+
+## AC-012 Export
+必须可导出：
+- output_result.json
+- PRD.md
+- test_cases.md
+- traceability_report.md
+
+## AC-013 Offline Demo Honesty
+离线版本必须明确说明：
+- 数据为示例
+- 不是实时抓取结果
+- 仅用于展示流程
+
+## Suggested Manual Test Cases
+
+### T-001 US URL
+输入 US 链接，确认 review_country=us。
+
+### T-002 CN URL
+输入 CN 链接，确认 review_country 仍为 us。
+
+### T-003 Duplicate Review
+提供重复评论，确认重复项被删除。
+
+### T-004 Traceability
+随机选择一个 REQ，确认可追溯到 Review，并可追溯到 TC。
+
+### T-005 Orphan Detection
+制造无来源 Requirement，确认出现在 orphan_requirements。
+
+### T-006 Offline Demo
+无 API Key 环境启动 offline_demo，确认可展示完整 UI。

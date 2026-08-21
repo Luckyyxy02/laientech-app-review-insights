@@ -1,0 +1,63 @@
+# Traceability & Coverage Report
+
+## 1. Traceability Definition
+
+完整链路：
+
+Review → Requirement → Test Case
+
+示例：
+
+REV-0003 → REQ-001 → TC-001
+REV-0006 → REQ-002 → TC-002
+REV-0009 → REQ-003 → TC-003
+REV-0010 → REQ-004 → TC-004
+
+## 2. Coverage Metrics
+
+### Review → REQ Coverage
+衡量每个 Requirement 是否有原始 Review 证据。
+
+### REQ → TC Coverage
+衡量每个 Requirement 是否至少被一个 Test Case 覆盖。
+
+### Full Chain Coverage
+衡量 Requirement 是否同时满足：
+- 有 Review 来源
+- 有 Test Case 覆盖
+
+## 3. Example Coverage
+
+- Requirement Count: 4
+- Test Case Count: 5
+- Review → REQ Coverage: 100%
+- REQ → TC Coverage: 100%
+- Full Chain Coverage: 100%
+
+> 上述百分比为示例数据，用于展示报告结构。正式运行时由程序根据真实分析结果自动计算。
+
+## 4. Orphan Validation
+
+程序自动检查：
+
+- orphan_requirements
+  - 没有 Review 来源的需求
+
+- uncovered_requirements
+  - 没有 Test Case 覆盖的需求
+
+- orphan_test_cases
+  - 没有 Requirement 或 Review 来源的测试用例
+
+## 5. Why It Matters
+
+该设计可以回答：
+
+- 这个需求从哪里来的？
+- 哪条评论支持这个需求？
+- 这个需求有没有测试？
+- 这个测试用例是在验证哪个需求？
+- 有没有没有证据的需求？
+- 有没有漏测的需求？
+
+从而避免“PRD 和测试用例看起来完整，但无法证明来源”的问题。

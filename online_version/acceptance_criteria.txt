@@ -1,0 +1,37 @@
+# Acceptance Criteria
+
+## AC-001 美国区评论
+- Given 用户输入 US 或 CN App Store 链接
+- When 系统开始抓取评论
+- Then 评论数据源必须为美国 App Store (`country=us`)
+
+## AC-002 Review ID
+- 每条清洗后评论必须有唯一 Review ID
+- 格式必须为 `REV-0001`
+
+## AC-003 动态分析
+- 不依赖固定关键词表
+- 每条评论必须输出 sentiment/topics/praise/complaint/feature_request/evidence/is_uncertain
+
+## AC-004 Requirement Traceability
+- 每个非假设需求必须至少关联 1 条 Review ID
+- Requirement ID 格式必须为 `REQ-001`
+
+## AC-005 Test Case Traceability
+- 功能型 Test Case 必须关联 Requirement ID
+- Test Case ID 格式必须为 `TC-001`
+
+## AC-006 Coverage
+- 系统必须输出 Review → REQ 覆盖率
+- 系统必须输出 REQ → TC 覆盖率
+- 系统必须输出完整 Review → REQ → TC 覆盖率
+
+## AC-007 孤立项检查
+- 系统必须识别无 Review 来源的需求
+- 系统必须识别未被 Test Case 覆盖的需求
+- 系统必须识别孤立 Test Case
+
+## AC-008 UI
+- Streamlit 页面必须展示执行进度
+- 必须展示 Reviews / Requirements / Test Cases / Traceability Matrix
+- 必须可下载完整 JSON、PRD、Test Cases、Traceability Report

@@ -1,0 +1,263 @@
+# LaienTech iOS 应用审查分析与版本规划 Agent
+## Final Assignment Report
+
+---
+
+## 一、项目目标
+
+构建一个可运行的 Web 工具，对指定 iOS App 的用户评论完成从数据获取到产品需求、测试用例和可追溯性验证的完整流程。
+
+目标 App：
+- Workout for Women / Workout for Women - Lose Weight
+- App ID：839285684
+
+题目关键要求：
+- 用户可以输入美国或中国 App Store 链接
+- 但评论数据必须来自美国 App Store
+- 需要展示完整分析过程和最终输出
+- 不能只给结论，需要体现中间步骤、证据、限制和验证
+
+---
+
+## 二、关键设计决定
+
+### 1. 美国区评论强制规则
+
+系统只从输入 URL 中解析 App ID，不跟随 URL 中的地区抓取评论。
+
+即使输入：
+
+```text
+https://apps.apple.com/cn/.../id839285684
+```
+
+实际评论抓取仍固定：
+
+```python
+country="us"
+```
+
+这保证符合题目要求。
+
+### 2. 动态分类，而不是固定关键词分类
+
+正式在线版使用 AI 对评论动态分析：
+- sentiment
+- topics
+- praise
+- complaint
+- feature_request
+- evidence
+- is_uncertain
+
+不把预定义关键词表当作最终分析机制。
+
+### 3. 可追溯性
+
+系统给关键对象唯一 ID：
+
+```text
+Review:      REV-0001
+Requirement: REQ-001
+Test Case:   TC-001
+```
+
+完整链路：
+
+```text
+REV-0012 → REQ-002 → TC-002
+```
+
+### 4. 不确定性与数据限制
+
+系统明确标记：
+- is_uncertain
+- 低频需求
+- 孤立需求
+- 未被测试覆盖的需求
+- 孤立测试用例
+
+不会把证据不足的推断伪装成确定事实。
+
+---
+
+## 三、10 步执行流程
+
+### Step 1：确定分析目标和约束
+输入：
+- App Store URL
+- 分析目标
+- 限制条件
+- 评论数量
+- AI 批量大小
+
+### Step 2：获取美国 App Store 评论
+- 解析 App ID
+- 评论区域强制为 US
+
+### Step 3：评论清洗
+- 空/极短评论过滤
+- 重复评论去重
+- 保留 date / rating / content
+- 为每条评论生成 Review ID
+
+### Step 4：AI 动态分析
+对每条评论输出：
+- 情感
+- 动态主题
+- 认可点
+- 问题
+- 功能需求
+- 证据
+- 不确定性
+
+### Step 5：调查和验证
+统计：
+- 正向/负向/中性
+- 不确定反馈比例
+- 高频主题
+- 高频问题
+- 高频需求
+- 数据限制
+
+### Step 6：生成 Requirement
+- REQ-001 / REQ-002 ...
+- priority: P0/P1/P2
+- source_review_ids
+- occurrence_count
+- is_hypothesis
+
+### Step 7：生成 Test Case
+- TC-001 / TC-002 ...
+- requirement_id
+- source_review_ids
+- steps
+- expected_result
+
+### Step 8：建立 Traceability
+完整矩阵：
+
+```text
+Review ID | Requirement ID | Test Case ID | Status
+```
+
+### Step 9：Coverage 和孤立项检查
+计算：
+- Review → REQ Coverage
+- REQ → TC Coverage
+- Review → REQ → TC Full Chain Coverage
+
+检查：
+- orphan_requirements
+- uncovered_requirements
+- orphan_test_cases
+
+### Step 10：最终交付
+生成：
+- output_result.json
+- PRD.md
+- test_cases.md
+- traceability_report.md
+
+并在 Streamlit UI 中展示和下载。
+
+---
+
+## 四、Web UI
+
+Streamlit 页面包含：
+
+1. App Store 链接输入
+2. 分析目标
+3. 限制条件
+4. 评论数量
+5. AI 批量大小
+6. 10阶段执行进度
+7. Reviews
+8. Requirements
+9. Test Cases
+10. Traceability Matrix
+11. Coverage Report
+12. PRD
+13. Test Cases 文档
+14. 最终结果下载
+
+---
+
+## 五、在线版与离线版
+
+### 在线正式版
+用于真实抓取和真实分析：
+- 需要外网
+- 需要 OpenAI API Key
+- 美国 App Store 评论
+- 自动生成全部输出
+
+### 离线演示版
+用于无法联网或没有 API Key 的环境：
+- 不需要 Key
+- 不需要外网
+- 使用明确标注的示例评论
+- 用于展示 UI、数据结构和完整追溯流程
+- 不宣称是实时抓取结果
+
+---
+
+## 六、结果文件
+
+运行正式版后：
+
+```text
+output_result.json
+PRD.md
+test_cases.md
+traceability_report.md
+```
+
+---
+
+## 七、数据限制
+
+1. App Store 评论是自愿反馈样本，不代表全部用户。
+2. 本项目只使用美国 App Store 评论，因此不能代表其他地区用户。
+3. AI 归纳可能存在误差，因此保留 evidence 和 is_uncertain。
+4. 低频需求不能自动视为高优先级需求。
+5. 示例输出仅用于展示格式和流程，不能冒充本次实时运行结果。
+
+---
+
+## 八、提交内容
+
+本次提交共 9 个附件：
+
+1. Ultimate Source（在线正式版 + 离线演示版）
+2. Final Assignment Report
+3. Architecture & 10-Step Flow
+4. Output JSON Schema
+5. Acceptance Criteria & Test Plan
+6. Sample Structured Output
+7. Sample PRD
+8. Sample Test Cases
+9. Traceability & Coverage Report
+
+---
+
+## 九、结论
+
+该项目不仅完成“评论分析”，还实现了：
+
+```text
+用户评论
+  ↓
+动态分析
+  ↓
+产品需求
+  ↓
+测试用例
+  ↓
+可追溯性验证
+  ↓
+Coverage Report
+```
+
+使分析结果能够从原始评论追溯到需求，再追溯到测试用例。

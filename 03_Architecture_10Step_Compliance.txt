@@ -1,0 +1,60 @@
+# Architecture, 10-Step Flow & Compliance Matrix
+
+## Architecture
+
+User
+ ↓
+Streamlit UI
+ ↓
+App Store URL Parser
+ ↓
+US Review Collector
+ ↓
+Cleaning / Deduplication
+ ↓
+AI Dynamic Analyzer
+ ↓
+Evidence & Uncertainty Layer
+ ↓
+Requirement Builder
+ ↓
+Test Case Builder
+ ↓
+Traceability Engine
+ ↓
+Coverage Validator
+ ↓
+JSON / PRD / Test Cases / Traceability Report
+
+## 10-Step Flow
+
+1. Define Goal & Constraints
+2. Collect US Reviews
+3. Clean & Deduplicate
+4. Dynamic Review Analysis
+5. Evidence / Uncertainty / Limitation Check
+6. Build Requirements
+7. Build Test Cases
+8. Build Review → REQ → TC Traceability
+9. Coverage & Orphan Validation
+10. Final Deliverables
+
+## Compliance Matrix
+
+| Requirement | Implementation |
+|---|---|
+| 输入 App Store URL | Streamlit text_input |
+| US/CN 链接均可 | URL parser only extracts App ID |
+| 评论必须来自 US | REVIEW_COUNTRY="us" |
+| 原始评论展示 | Reviews table |
+| 评论清洗 | short/empty filter + dedup |
+| 动态分析 | AI-generated topics and fields |
+| 不确定性 | is_uncertain |
+| 统计分析 | sentiment/topics/issues/requests |
+| PRD | auto-generated PRD.md |
+| 测试用例 | auto-generated test_cases.md |
+| 可追溯性 | REV → REQ → TC |
+| 覆盖率 | 3 coverage metrics |
+| 中间步骤展示 | Streamlit 10-stage status |
+| 最终文件下载 | download buttons |
+| 离线演示 | separate offline_demo |

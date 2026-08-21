@@ -1,0 +1,66 @@
+{
+  "app_id": "839285684",
+  "input_link_country": "cn",
+  "review_country": "us",
+  "reviews": [
+    {
+      "review_id": "REV-0001",
+      "rating": 5,
+      "content": "I found this app is very convenient.",
+      "date": "2018-12-05"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "增加更多训练内容",
+      "priority": "P0",
+      "occurrence_count": 3,
+      "source_review_ids": [
+        "REV-0003",
+        "REV-0017",
+        "REV-0042"
+      ],
+      "source_reviews": [],
+      "is_hypothesis": false
+    }
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC-001",
+      "requirement_id": "REQ-001",
+      "title": "验证需求：增加更多训练内容",
+      "type": "feature",
+      "precondition": "进入训练内容页面",
+      "steps": [
+        "检查新增训练内容入口"
+      ],
+      "expected_result": "符合需求定义",
+      "source_review_ids": [
+        "REV-0003",
+        "REV-0017",
+        "REV-0042"
+      ]
+    }
+  ],
+  "traceability": {
+    "review_count": 100,
+    "requirement_count": 1,
+    "test_case_count": 1,
+    "review_to_requirement_coverage": 1.0,
+    "requirement_to_test_case_coverage": 1.0,
+    "full_chain_coverage": 1.0,
+    "orphan_requirements": [],
+    "uncovered_requirements": [],
+    "orphan_test_cases": [],
+    "matrix": [
+      {
+        "review_id": "REV-0003",
+        "requirement_id": "REQ-001",
+        "test_case_id": "TC-001",
+        "status": "FULL"
+      }
+    ]
+  },
+  "disclaimer": "示例结构化输出，用于展示字段与追溯设计；不是本次会话实时抓取结果。"
+}

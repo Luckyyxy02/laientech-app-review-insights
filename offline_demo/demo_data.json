@@ -1,0 +1,410 @@
+{
+  "mode": "offline_demo",
+  "app_id": "839285684",
+  "input_link_country": "us",
+  "review_country": "us",
+  "notice": "离线演示数据，用于展示完整工作流；不是本次运行实时抓取的 App Store 评论。",
+  "reviews": [
+    {
+      "review_id": "REV-0001",
+      "rating": 5,
+      "date": "2026-07-02",
+      "content": "Easy workouts at home and the sessions are short enough to keep me consistent."
+    },
+    {
+      "review_id": "REV-0002",
+      "rating": 2,
+      "date": "2026-07-04",
+      "content": "The subscription popups show up too often and are annoying."
+    },
+    {
+      "review_id": "REV-0003",
+      "rating": 3,
+      "date": "2026-07-06",
+      "content": "I wish there were more free workouts before asking me to subscribe."
+    },
+    {
+      "review_id": "REV-0004",
+      "rating": 2,
+      "date": "2026-07-09",
+      "content": "After the latest update the app sometimes freezes during a workout."
+    },
+    {
+      "review_id": "REV-0005",
+      "rating": 4,
+      "date": "2026-07-11",
+      "content": "Good for beginners and very convenient to use at home."
+    },
+    {
+      "review_id": "REV-0006",
+      "rating": 3,
+      "date": "2026-07-15",
+      "content": "Please add an option to export or save my workout history."
+    },
+    {
+      "review_id": "REV-0007",
+      "rating": 5,
+      "date": "2026-07-18",
+      "content": "Simple interface and the short classes make it easy to stay motivated."
+    },
+    {
+      "review_id": "REV-0008",
+      "rating": 2,
+      "date": "2026-07-21",
+      "content": "It crashed twice while I was doing a longer workout."
+    },
+    {
+      "review_id": "REV-0009",
+      "rating": 3,
+      "date": "2026-07-25",
+      "content": "Would love more stretching routines that can be done in bed."
+    },
+    {
+      "review_id": "REV-0010",
+      "rating": 4,
+      "date": "2026-07-30",
+      "content": "The exercises are practical but I want better progress tracking."
+    }
+  ],
+  "analysis": [
+    {
+      "sentiment": "positive",
+      "topics": [
+        "居家训练",
+        "课程时长",
+        "易用性"
+      ],
+      "praise": [
+        "居家训练方便",
+        "课程较短，容易坚持",
+        "操作简单"
+      ],
+      "complaint": [],
+      "feature_request": [],
+      "evidence": "Easy workouts at home and the sessions are short enough to keep me consistent.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0001",
+        "rating": 5,
+        "date": "2026-07-02",
+        "content": "Easy workouts at home and the sessions are short enough to keep me consistent."
+      }
+    },
+    {
+      "sentiment": "negative",
+      "topics": [
+        "订阅体验"
+      ],
+      "praise": [],
+      "complaint": [
+        "订阅弹窗频繁"
+      ],
+      "feature_request": [],
+      "evidence": "The subscription popups show up too often and are annoying.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0002",
+        "rating": 2,
+        "date": "2026-07-04",
+        "content": "The subscription popups show up too often and are annoying."
+      }
+    },
+    {
+      "sentiment": "neutral",
+      "topics": [
+        "免费内容"
+      ],
+      "praise": [],
+      "complaint": [],
+      "feature_request": [
+        "增加更多免费课程"
+      ],
+      "evidence": "I wish there were more free workouts before asking me to subscribe.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0003",
+        "rating": 3,
+        "date": "2026-07-06",
+        "content": "I wish there were more free workouts before asking me to subscribe."
+      }
+    },
+    {
+      "sentiment": "negative",
+      "topics": [
+        "稳定性"
+      ],
+      "praise": [],
+      "complaint": [
+        "更新后出现卡顿"
+      ],
+      "feature_request": [],
+      "evidence": "After the latest update the app sometimes freezes during a workout.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0004",
+        "rating": 2,
+        "date": "2026-07-09",
+        "content": "After the latest update the app sometimes freezes during a workout."
+      }
+    },
+    {
+      "sentiment": "positive",
+      "topics": [
+        "居家训练",
+        "新手友好"
+      ],
+      "praise": [
+        "居家训练方便",
+        "适合初学者"
+      ],
+      "complaint": [],
+      "feature_request": [],
+      "evidence": "Good for beginners and very convenient to use at home.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0005",
+        "rating": 4,
+        "date": "2026-07-11",
+        "content": "Good for beginners and very convenient to use at home."
+      }
+    },
+    {
+      "sentiment": "neutral",
+      "topics": [
+        "训练记录"
+      ],
+      "praise": [],
+      "complaint": [],
+      "feature_request": [
+        "支持训练记录导出"
+      ],
+      "evidence": "Please add an option to export or save my workout history.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0006",
+        "rating": 3,
+        "date": "2026-07-15",
+        "content": "Please add an option to export or save my workout history."
+      }
+    },
+    {
+      "sentiment": "positive",
+      "topics": [
+        "课程时长",
+        "易用性"
+      ],
+      "praise": [
+        "课程较短，容易坚持",
+        "操作简单"
+      ],
+      "complaint": [],
+      "feature_request": [],
+      "evidence": "Simple interface and the short classes make it easy to stay motivated.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0007",
+        "rating": 5,
+        "date": "2026-07-18",
+        "content": "Simple interface and the short classes make it easy to stay motivated."
+      }
+    },
+    {
+      "sentiment": "negative",
+      "topics": [
+        "稳定性"
+      ],
+      "praise": [],
+      "complaint": [
+        "训练过程中闪退"
+      ],
+      "feature_request": [],
+      "evidence": "It crashed twice while I was doing a longer workout.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0008",
+        "rating": 2,
+        "date": "2026-07-21",
+        "content": "It crashed twice while I was doing a longer workout."
+      }
+    },
+    {
+      "sentiment": "neutral",
+      "topics": [
+        "拉伸课程"
+      ],
+      "praise": [],
+      "complaint": [],
+      "feature_request": [
+        "增加床上低强度拉伸课程"
+      ],
+      "evidence": "Would love more stretching routines that can be done in bed.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0009",
+        "rating": 3,
+        "date": "2026-07-25",
+        "content": "Would love more stretching routines that can be done in bed."
+      }
+    },
+    {
+      "sentiment": "neutral",
+      "topics": [
+        "训练记录"
+      ],
+      "praise": [],
+      "complaint": [],
+      "feature_request": [
+        "加强训练进度追踪"
+      ],
+      "evidence": "The exercises are practical but I want better progress tracking.",
+      "is_uncertain": false,
+      "source_review": {
+        "review_id": "REV-0010",
+        "rating": 4,
+        "date": "2026-07-30",
+        "content": "The exercises are practical but I want better progress tracking."
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "增加更多免费课程",
+      "priority": "P0",
+      "occurrence_count": 1,
+      "source_review_ids": [
+        "REV-0003"
+      ],
+      "is_hypothesis": false
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "支持训练记录导出",
+      "priority": "P0",
+      "occurrence_count": 1,
+      "source_review_ids": [
+        "REV-0006"
+      ],
+      "is_hypothesis": false
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "增加床上低强度拉伸课程",
+      "priority": "P1",
+      "occurrence_count": 1,
+      "source_review_ids": [
+        "REV-0009"
+      ],
+      "is_hypothesis": false
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "加强训练进度追踪",
+      "priority": "P1",
+      "occurrence_count": 1,
+      "source_review_ids": [
+        "REV-0010"
+      ],
+      "is_hypothesis": false
+    }
+  ],
+  "test_cases": [
+    {
+      "test_case_id": "TC-001",
+      "requirement_id": "REQ-001",
+      "title": "验证：增加更多免费课程",
+      "type": "feature",
+      "precondition": "已进入相关功能页面。",
+      "steps": [
+        "执行与“增加更多免费课程”对应的用户操作。",
+        "检查结果与异常状态。"
+      ],
+      "expected_result": "功能符合需求定义，流程可完成且无阻塞。",
+      "source_review_ids": [
+        "REV-0003"
+      ]
+    },
+    {
+      "test_case_id": "TC-002",
+      "requirement_id": "REQ-002",
+      "title": "验证：支持训练记录导出",
+      "type": "feature",
+      "precondition": "已进入相关功能页面。",
+      "steps": [
+        "执行与“支持训练记录导出”对应的用户操作。",
+        "检查结果与异常状态。"
+      ],
+      "expected_result": "功能符合需求定义，流程可完成且无阻塞。",
+      "source_review_ids": [
+        "REV-0006"
+      ]
+    },
+    {
+      "test_case_id": "TC-003",
+      "requirement_id": "REQ-003",
+      "title": "验证：增加床上低强度拉伸课程",
+      "type": "feature",
+      "precondition": "已进入相关功能页面。",
+      "steps": [
+        "执行与“增加床上低强度拉伸课程”对应的用户操作。",
+        "检查结果与异常状态。"
+      ],
+      "expected_result": "功能符合需求定义，流程可完成且无阻塞。",
+      "source_review_ids": [
+        "REV-0009"
+      ]
+    },
+    {
+      "test_case_id": "TC-004",
+      "requirement_id": "REQ-004",
+      "title": "验证：加强训练进度追踪",
+      "type": "feature",
+      "precondition": "已进入相关功能页面。",
+      "steps": [
+        "执行与“加强训练进度追踪”对应的用户操作。",
+        "检查结果与异常状态。"
+      ],
+      "expected_result": "功能符合需求定义，流程可完成且无阻塞。",
+      "source_review_ids": [
+        "REV-0010"
+      ]
+    }
+  ],
+  "traceability": {
+    "review_count": 10,
+    "requirement_count": 4,
+    "test_case_count": 4,
+    "review_to_requirement_coverage": 1.0,
+    "requirement_to_test_case_coverage": 1.0,
+    "full_chain_coverage": 1.0,
+    "orphan_requirements": [],
+    "uncovered_requirements": [],
+    "orphan_test_cases": [],
+    "matrix": [
+      {
+        "review_id": "REV-0003",
+        "requirement_id": "REQ-001",
+        "test_case_id": "TC-001",
+        "status": "FULL"
+      },
+      {
+        "review_id": "REV-0006",
+        "requirement_id": "REQ-002",
+        "test_case_id": "TC-002",
+        "status": "FULL"
+      },
+      {
+        "review_id": "REV-0009",
+        "requirement_id": "REQ-003",
+        "test_case_id": "TC-003",
+        "status": "FULL"
+      },
+      {
+        "review_id": "REV-0010",
+        "requirement_id": "REQ-004",
+        "test_case_id": "TC-004",
+        "status": "FULL"
+      }
+    ]
+  }
+}

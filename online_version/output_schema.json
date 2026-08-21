@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LaienTech iOS Review Agent Output",
+  "type": "object",
+  "required": [
+    "app_id",
+    "review_country",
+    "reviews",
+    "requirements",
+    "test_cases",
+    "traceability"
+  ],
+  "properties": {
+    "app_id": {
+      "type": "string"
+    },
+    "review_country": {
+      "const": "us"
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "review_id",
+          "content"
+        ],
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "pattern": "^REV-[0-9]{4}$"
+          },
+          "rating": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "requirement_id",
+          "title",
+          "source_review_ids"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]{3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "source_review_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test_case_id",
+          "title",
+          "expected_result"
+        ],
+        "properties": {
+          "test_case_id": {
+            "type": "string",
+            "pattern": "^TC-[0-9]{3}$"
+          },
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_review_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "required": [
+        "review_to_requirement_coverage",
+        "requirement_to_test_case_coverage",
+        "full_chain_coverage"
+      ]
+    }
+  }
+}
